@@ -1,0 +1,25 @@
+---
+title: "Live calls in Dodaios 6.0.0 use realtime providers"
+description: "A short upgrade check for Pipeline users, with separate tests for a live call, local dictation, and read-aloud."
+pubDate: 2026-12-04
+category: voice
+version: "6.0.0"
+---
+
+If you upgraded from Dodaios 5.7 and used Pipeline for voice calls, start by checking the provider for your next call. Dodaios 6.0.0 uses realtime providers for live calls. Dictation and reading a message aloud are separate jobs, and a working microphone in one path does not tell you that the other path works.
+
+## Check one live call
+
+Open **API Keys & Providers** and find **Live calls**. Check the selected realtime provider and account before starting a call. Pick an account you have already configured or sign in there.
+
+Use a sentence with an answer you can easily check, such as “Antworte auf Deutsch: Welche Zahl kommt nach sieben?” Wait for the call to be ready before speaking. Check that the call hears you, answers and plays sound. Look at the provider shown in the call if the behavior is different from what you expected. If a call fails, note the provider and whether the problem was connection, input or output. Those are different starting points for troubleshooting.
+
+## Check dictation and playback separately
+
+For dictation, speak one short sentence into an ordinary input field. Check the final text before sending it. If you use local recognition such as Whisper or Parakeet, note which recognizer is selected; a successful realtime call doesn't test that local recognizer.
+
+For playback, use **Read Aloud** on a short message and listen to the result. If you use Piper, this checks the text-to-speech path without relying on the provider selected for live calls. You don't need to make another voice call to test it.
+
+If you report an upgrade problem, include the app version, platform, which of the three checks failed, and the selected provider for that check. Leave account credentials out of the report. That is usually more useful than “voice stopped working.”
+
+See the [6.0.0 release notes](https://github.com/Dodaios/Dodaios/releases/tag/v6.0.0) for the call change and the [local AI providers guide](https://github.com/Dodaios/Dodaios/blob/v6.0.0/docs/product/personalize-and-connect/local-ai-providers.md) for the separate local options.

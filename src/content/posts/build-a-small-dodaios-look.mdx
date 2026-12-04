@@ -1,0 +1,25 @@
+---
+title: "A Dodaios Look can react to voice without microphone access"
+description: "Start with a small visual pack, handle state and level messages, and check its file budget before building a 3D version."
+pubDate: 2026-12-04
+category: features
+version: "6.0.0"
+---
+
+A Dodaios Look replaces the voice orb with a small animation. It can change when a call goes from listening to speaking, or move with the audio level. The Look doesn't open the microphone. Dodaios sends it state and level values, and the Look draws from those.
+
+You don't need a 3D model to try the format. Start with a dot that changes outline when the state changes. Once that works, add animation or richer assets.
+
+## Build the smallest pack first
+
+Use the built-in [Pulse Ring example](https://github.com/Dodaios/Dodaios/tree/v6.0.0/dodaios/ui/looks/builtin/pulse-ring) as a reference. A basic pack needs a folder with its own ID, a `look.json` manifest, an HTML entry page, and a preview image. Use format `dodaios-look/1` and give the pack a new ID when you make your own example so it doesn't collide with the built-in one.
+
+In the entry page, send `look:ready` after the visual can draw. Handle `look:state` to change the outline and `look:levels` to vary its size. Treat unknown states like idle. Honor the reduced-motion preference from `look:init`: let the visual stay still apart from the level cue. Test a listening-to-speaking transition before adding anything else.
+
+## Measure the extracted folder
+
+The app frame doesn't have network access. Bundle the assets it needs rather than relying on a CDN. In 6.0.0 the extracted pack is limited to 25 MiB and 300 files. Check the whole folder, including textures, fonts and loaders, not just the ZIP download size. A `.glb` is an allowed file type; a separate `.gz` wrapper is not on the list.
+
+If Dodaios falls back to the default orb, check whether your page sent its ready message and whether the entry path and included dependencies are present. Keep the static one-shape pack around as a comparison while you add assets. That makes it easier to tell a packaging problem from a rendering problem.
+
+The [Look format guide](https://github.com/Dodaios/Dodaios/blob/v6.0.0/docs/looks.md) lists the exact manifest fields, message shapes and packaging rules.

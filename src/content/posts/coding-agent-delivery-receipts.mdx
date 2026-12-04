@@ -1,0 +1,28 @@
+---
+title: "Dodaios shows when a coding pane accepts a prompt"
+description: "Send a brief to an open coding terminal, read its delivery receipt, and continue in the same pane without starting another session."
+pubDate: 2026-12-04
+category: agents
+version: "6.0.0"
+---
+
+A prompt appears in a terminal. Did the coding agent accept it, or is the text still sitting in the input box? That distinction matters when you are assigning tasks to several agents and don't want the same change made twice.
+
+In the Dodaios Agentic IDE, a pane is a live terminal. Each has a call sign such as **T1**. The assistant can address a pane that already exists, and the pane shows what happened to the brief. Here is a small, read-only exercise that makes the distinction visible.
+
+## Send one brief to a running pane
+
+1. Open a workspace for a small repository you trust. Choose a pane with a signed-in coding CLI, rather than a plain shell. Note its call sign.
+2. In Dodaios, ask: “Tell T1 to summarize this project's README in three lines. Do not edit files.” Use the call sign you actually see. Start with one target so you can follow what happens.
+3. Check the receipt on that pane. **Submitted** means the terminal visibly accepted the prompt. It does not mean the agent finished or that its answer is right.
+4. Type a follow-up directly in that pane, such as “Which file would you read next, and why?” The pane remains the place to see what the CLI prints and to answer any permission prompts.
+
+The same setup lets you ask two panes to review different parts of a project. Try one small read-only task first, then name both panes when you have separate assignments written down.
+
+## Check before retrying
+
+If the prompt is waiting in the input box, read it there before pressing Enter. If the receipt is **Unconfirmed**, inspect the pane and open its prompt history. A second send can duplicate a task that was already accepted. A lack of output alone is not proof of a missed prompt.
+
+A submitted prompt, a finished terminal turn and a verified result are three different checkpoints. For the README exercise, open the file and compare the agent's three lines with what the project actually says. That last check is still yours.
+
+The [Agentic IDE guide for 6.0.0](https://github.com/Dodaios/Dodaios/blob/v6.0.0/docs/product/extend-and-automate/agentic-ide.md) covers pane call signs, prompt history, and what happens when you close a workspace.
