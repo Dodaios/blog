@@ -1,0 +1,29 @@
+---
+title: "Dodaios brings one-time approvals to a paired phone"
+description: "Pair the Mobile Companion, answer a waiting approval, and check that it reached the desktop."
+pubDate: 2026-12-05
+category: tips
+version: "6.0.1"
+---
+
+An agent asks for permission just as you step away from your desk. You do not need to find the original terminal on your phone. The Dodaios Mobile Companion shows the lead conversation and can answer a waiting approval there.
+
+## Pair on the network you intend to use
+
+Start Dodaios on the computer that will stay online. Choose a working chat provider and send a message on desktop first so you have a lead conversation to return to. Open **Settings → Phone → Show pairing code**. On the same Wi-Fi network, open the URL shown by the pairing screen. The code works once and expires in five minutes. If it expires, generate a fresh one. Do not copy the code into a screenshot or share it.
+
+The desktop QR uses private network addresses. For a separately configured HTTPS installation, open its actual address and use the manual code form. A QR that points to a private address is not proof that your phone can reach the computer from another network.
+
+## Check the same approval on both screens
+
+Use a harmless task you already intend to approve, and wait until an approval card appears on desktop. Compare its action with the one on your phone. Choose the one-time response, then check on desktop that the same request resolved. If you did not expect the action, deny it or leave it pending.
+
+The phone shows the lead conversation. You can also send a follow-up there; a message may queue while a turn is running. This does not give you control of every terminal pane.
+
+## Add notifications on iPhone
+
+For basic reading, typing and approvals, private Wi-Fi can work over HTTP. For push, use your final HTTPS address. On iPhone or iPad, add that address to the Home Screen, launch from the new icon, and enter a fresh pairing code **inside that web app** before enabling notifications. Dodaios keeps its token in browser storage, which WebKit does not copy from the browser into a new Home Screen app. Pair again if you move to a different address.
+
+Use HTTPS for voice notes too, with browser microphone access and a recognizer configured on the host. This walkthrough follows the tagged implementation and platform requirements; it does not report a physical phone or push test.
+
+[Dodaios Mobile Companion guide](https://github.com/Dodaios/Dodaios/blob/v6.0.1/docs/mobile-companion.md) · [WebKit’s Home Screen storage notes](https://webkit.org/blog/14787/webkit-features-in-safari-17-2/)

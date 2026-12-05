@@ -1,0 +1,23 @@
+---
+title: "Dodaios exports a coding thread as Markdown"
+description: "Save a readable record of decisions and code without copying a thread message by message."
+pubDate: 2026-12-05
+category: tips
+version: "6.0.1"
+---
+
+A useful test command is buried halfway through a long coding thread. You want it in your issue notes, along with the reason you picked that approach. Copying from the screen risks missing messages that are no longer loaded.
+
+## Save the thread, then share the small part that matters
+
+Open a thread in Dodaios 6.0.1 and choose **Export as Markdown** in its title bar. The command is also in the **More** menu. On desktop, Dodaios writes the file to Downloads and shows where to find it. In the browser, it uses the usual download flow.
+
+Open the file before attaching it anywhere. Find the decision, the command and the result you need, then paste that excerpt into the issue or handoff. Leave out paths, account details and unrelated discussion. Markdown is easier to skim than a transcript pasted into a single comment, but it does not make the contents public-safe by itself.
+
+## Know what the export includes
+
+The export reads the full stored visible conversation, not just the messages currently on screen. It keeps message bodies and fenced code blocks as Markdown. If an interrupted response left a code fence open, the export closes it so the next message stays readable.
+
+The file is a record of what people and the assistant said. It is not a debug archive: tool logs and approval records are not included. If a reader needs to reproduce a result, add the commit, the exact command and the result you actually observed. If you need a saved approval or tool log, keep the relevant record separately.
+
+[Export implementation and behavior](https://github.com/Dodaios/Dodaios/pull/2241) · [Dodaios 6.0.1](https://github.com/Dodaios/Dodaios/releases/tag/v6.0.1)

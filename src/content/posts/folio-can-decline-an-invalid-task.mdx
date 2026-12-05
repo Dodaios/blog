@@ -1,0 +1,25 @@
+---
+title: "Folio can decline a task without changing code"
+description: "A false TODO taught us to validate the proposed work before scoring what the agent did."
+pubDate: 2026-12-05
+category: engineering
+version: "6.0.1"
+---
+
+A detector found what looked like TODOs and suggested cleaning them up. The coding agent inspected the lines and did not edit anything. The apparent TODOs were strings the detector used to recognize the pattern, not notes anyone needed to fix.
+
+The agent made the right decision. The system used to count that decision as a failure.
+
+## Separate a bad task from a failed attempt
+
+After this case, Folio got a separate **declined** result for a completed run where the agent made no changes and explained why. That result is distinct from an error. It also does not affect the Folio level. The note scout now looks for comments rather than treating every matching substring as a note. For Python, it uses the tokenizer to distinguish comments from strings.
+
+The difference is easy to miss in a test. Put a real comment containing TODO in one fixture and a string containing the same word in another. The first should be considered as a candidate. The second should not. A search can find both lines, but only one has the meaning the scout is looking for.
+
+## Ask for evidence before rewarding edits
+
+For your own coding loop, keep the proposed task, the final diff and the reason a run stopped. When there is no diff, ask what happened. Did the agent fail to access a file, find that the task was already done, or show that the task was invalid? Those cases need different follow-ups. A zero-diff run is not proof of success. It also is not proof of failure.
+
+Credit a decline only when the reason checks out. In this example you can open the source and verify that the alleged note is part of a string. That is better evidence than asking the next agent to try harder on the same task.
+
+[The Folio change and its checks](https://github.com/Dodaios/Dodaios/pull/2172)
